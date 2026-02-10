@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promise Day 🎬</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Playfair+Display:wght@600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#ffe3ef,#fff7fa);
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+}
+
+.scene{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:30px;
+}
+
+.scene.active{
+  display:flex;
+  animation:fadeScene 1.6s ease;
+}
+
+@keyframes fadeScene{
+  from{opacity:0; transform:scale(1.05);}
+  to{opacity:1; transform:scale(1);}
+}
+
+.character{
+  font-size:90px;
+  margin-bottom:20px;
+  opacity:0;
+  animation:charIn 1.8s ease forwards;
+}
+
+@keyframes charIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.dialogue{
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:#333;
+  max-width:420px;
+  opacity:0;
+  animation:textIn 1.8s ease forwards;
+  animation-delay:1s;
+}
+
+@keyframes textIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.next{
+  margin-top:35px;
+  padding:12px 34px;
+  border:none;
+  border-radius:40px;
+  background:#ff4d88;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  opacity:0;
+  animation:btnIn 1s ease forwards;
+  animation-delay:2.2s;
+}
+
+@keyframes btnIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Final styles */
+.final-title{
+  font-family:'Pacifico',cursive;
+  font-size:30px;
+  color:#ff4d88;
+}
+
+.signature{
+  margin-top:18px;
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  color:#ff7aa8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene active">
+  <div class="character">👦🏻</div>
+  <div class="dialogue">“I don’t know whether I can create a perfect world for you,…</div>
+  <button class="next" onclick="nextScene()">Continue</button>
+</div>
+
+<div class="scene">
+  <div class="character">🌫️</div>
+  <div class="dialogue">Life will test you. People may leave.</div>
+  <button class="next" onclick="nextScene()">Continue</button>
+</div>
+
+<div class="scene">
+  <div class="character">🌍</div>
+  <div class="dialogue">Even if the whole world turns against you…</div>
+  <button class="next" onclick="nextScene()">Continue</button>
+</div>
+
+<div class="scene">
+  <div class="character">👧🏻</div>
+  <div class="dialogue">I will stand behind you. Always.</div>
+  <button class="next" onclick="nextScene()">Continue</button>
+</div>
+
+<div class="scene">
+  <div class="character">✨🫶</div>
+  <div class="dialogue">To remind you… you are never alone.</div>
+  <button class="next" onclick="nextScene()">Continue</button>
+</div>
+
+<div class="scene">
+  <div class="character">💗</div>
+  <div class="dialogue">No matter whatever happens…</div>
+  <button class="next" onclick="nextScene()">Continue</button>
+</div>
+
+<div class="scene">
+  <div class="character">🤌🏻</div>
+  <div class="dialogue">I'm always there for you 💗 yesterday, today and tomorrow 😘…</div>
+  <button class="next" onclick="nextScene()">Continue</button>
+</div>
+
+<div class="scene">
+  <div class="character">😻</div>
+  <div class="dialogue">As always 🫰🏻…</div>
+  <button class="next" onclick="nextScene()">Continue</button>
+</div>
+
+<!-- FINAL SCENE -->
+<div class="scene">
+  <div class="character">👦🏻 💗 👧🏻</div>
+  <div class="final-title">🫰🏻 Happy Promise Day Pattukuttyy 😘</div>
+  <div class="signature">by your lovely Hazara</div>
+</div>
+
+<script>
+let i = 0;
+const scenes = document.querySelectorAll(".scene");
+
+function nextScene(){
+  scenes[i].classList.remove("active");
+  scenes[i].style.display = "none";
+
+  i++;
+
+  if(i < scenes.length){
+    scenes[i].style.display = "flex";
+    scenes[i].classList.add("active");
+  }
+}
+</script>
+
+</body>
+</html>
